@@ -292,7 +292,8 @@ public final class PrestigeCoordinator {
             if (Files.isRegularFile(activePath)
                     && PrestigeContracts.readActiveSuccessor(activePath).transactionId().equals(transaction)) {
                 Files.deleteIfExists(shutdownPath);
-                server.saveEverything(true, true, true);
+                // Let native shutdown drain C2ME writes. A synchronous flush from
+                // the tick can wait on work that needs that same tick to return.
                 outcome("prestige.stop", "requested", "matched_successor_transaction");
                 server.halt(false);
             }
