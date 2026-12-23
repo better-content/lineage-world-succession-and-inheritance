@@ -102,7 +102,7 @@ public final class RecipeAxiomGameTests {
             helper.assertTrue(manager.byKey(id(ordinary)).isPresent(), "Ordinary recipe lost: " + ordinary);
         }
         RecipeBloodAltar dagger = bloodRecipe(helper);
-        helper.assertTrue(dagger.getMinimumTier() == (active ? 1 : 4), "Only selected fixture may lower exact native dagger tier");
+        helper.assertTrue(dagger.getMinimumTier() == (active ? 1 : 3), "Expected Tier IV ordinarily, Tier II only with Sacrificial Tradition");
         helper.assertTrue(dagger.getSyphon() == 120000 && dagger.getConsumeRate() == 80 && dagger.getDrainRate() == 80,
                 "Effective dagger must retain LP/rates in enabled AND disabled lifetimes");
         System.out.println("WLM_RECIPE_AXIOMS loaded_projection=" + (active ? "enabled" : "disabled") + " PASS");

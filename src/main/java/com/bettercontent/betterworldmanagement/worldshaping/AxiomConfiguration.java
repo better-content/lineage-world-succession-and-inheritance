@@ -11,7 +11,7 @@ public final class AxiomConfiguration {
         return switch (id) {
             case "shaped_horizon" -> Map.of("preset", "ordinary");
             case "turning_year" -> Map.of("season", "early_spring");
-            case "deep_compact" -> Map.of("deposit", "ironstone", "band", "shallow");
+            case "deep_compact" -> Map.of("deposit", "copper_bloom", "band", "shallow");
             case "founders_exchange" -> Map.of("currency", "renewal");
             case "chosen_omen" -> Map.of("event", "thin_veil");
             case "communal_archive" -> Map.of("plaque", "Those who built before us are not forgotten.");
@@ -35,7 +35,7 @@ public final class AxiomConfiguration {
         switch (id) {
             case "shaped_horizon" -> choice(result, "preset", "ordinary", "large_biomes");
             case "turning_year" -> choice(result, "season", "early_spring", "early_summer", "early_autumn", "early_winter");
-            case "deep_compact" -> { choice(result, "deposit", "ironstone", "copper_bloom", "tin_quartz", "brassroot"); choice(result, "band", "shallow", "deep"); }
+            case "deep_compact" -> { choice(result, "deposit", "copper_bloom", "tin_quartz", "brassroot"); choice(result, "band", "shallow", "deep"); }
             case "founders_exchange", "font_atlas" -> choice(result, "currency", "impact", "tempo", "work", "mobility", "endurance", "robustness", "renewal", "control");
             case "chosen_omen" -> choice(result, "event", "thin_veil", "spirit_fair", "wandering_lights", "open_ways");
             case "cartographers_memory" -> choice(result, "kind", "monument", "mansion", "mineshaft", "fortress");

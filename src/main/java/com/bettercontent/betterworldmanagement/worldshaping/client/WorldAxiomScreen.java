@@ -146,7 +146,7 @@ public final class WorldAxiomScreen extends Screen {
             case "turning_year" -> choice(x,y,w,"season", new String[]{"early_spring", "early_summer", "early_autumn", "early_winter"});
             case "chosen_omen" -> choice(x,y,w,"event", new String[]{"thin_veil", "spirit_fair", "wandering_lights", "open_ways"});
             case "deep_compact" -> {
-                choice(x,y,w,"deposit", new String[]{"ironstone", "copper_bloom", "tin_quartz", "brassroot"});
+                choice(x,y,w,"deposit", new String[]{"copper_bloom", "tin_quartz", "brassroot"});
                 choice(x,y+28,w,"band", new String[]{"shallow", "deep"});
             }
             case "founders_exchange" -> choice(x,y,w,"currency", CURRENCIES);
