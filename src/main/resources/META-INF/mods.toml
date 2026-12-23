@@ -6,7 +6,7 @@ license="AGPL-3.0-or-later"
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
-authors="Better Content"
+authors="Good Content"
 description='''Dedicated-server world reset, verified archive, rollback, and schematic lineage support.'''
 
 [[mixins]]
