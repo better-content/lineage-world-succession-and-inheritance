@@ -3,13 +3,13 @@ loaderVersion="[47,)"
 license="All Rights Reserved"
 
 [[mods]]
-modId="better_world_management_visual_harness"
+modId="lineage_visual_harness"
 version="1"
 displayName="World Lifecycle Manager Visual Harness"
 description='''Non-shipping console-driven screenshot validation companion.'''
 
-[[dependencies.better_world_management_visual_harness]]
-modId="better_world_management"
+[[dependencies.lineage_visual_harness]]
+modId="lineage"
 mandatory=true
 versionRange="[0.1.0,)"
 ordering="AFTER"

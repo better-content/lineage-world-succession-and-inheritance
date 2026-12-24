@@ -10,7 +10,7 @@ authors="Good Content"
 description='''Dedicated-server world reset, verified archive, rollback, and schematic lineage support.'''
 
 [[mixins]]
-config="better_world_management.mixins.json"
+config="lineage.mixins.json"
 
 [[dependencies.${mod_id}]]
 modId="forge"

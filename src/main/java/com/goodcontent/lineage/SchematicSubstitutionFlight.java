@@ -1,0 +1,6 @@
+package com.goodcontent.lineage;
+import net.minecraft.nbt.CompoundTag;
+public interface SchematicSubstitutionFlight {
+ void worldLifecycleManager$provenance(CompoundTag provenance);
+ CompoundTag worldLifecycleManager$provenance();
+}

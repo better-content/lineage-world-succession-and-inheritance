@@ -1,0 +1,5 @@
+{
+  "multipart": [
+    { "apply": { "model": "lineage:block/world_condenser_interface" } }
+  ]
+}

@@ -7,15 +7,15 @@ plugins {
 }
 
 mixin {
-    add(sourceSets.main.get(), "better_world_management.refmap.json")
-    config("better_world_management.mixins.json")
-    config("better_world_management.recipes.mixins.json")
+    add(sourceSets.main.get(), "lineage.refmap.json")
+    config("lineage.mixins.json")
+    config("lineage.recipes.mixins.json")
 }
 
 group = property("mod_group_id") as String
 version = property("mod_version") as String
 
-base { archivesName.set("better-world-management") }
+base { archivesName.set("lineage-world-succession-and-inheritance") }
 java { toolchain.languageVersion.set(JavaLanguageVersion.of(17)) }
 
 val visualHarness by sourceSets.creating {
@@ -57,11 +57,11 @@ minecraft {
             workingDirectory(project.file("run-feasibility"))
             property("forge.enableGameTest", "true")
             property("forge.gameTestServer", "true")
-            property("forge.enabledGameTestNamespaces", "better_world_management,better_world_management_feasibility")
+            property("forge.enabledGameTestNamespaces", "lineage,lineage_feasibility")
             property("world_axioms.campaign", providers.gradleProperty("axiomCampaign").getOrElse("capacity"))
             arg("--nogui")
             mods {
-                create("better_world_management_feasibility") { source(feasibilityHarness) }
+                create("lineage_feasibility") { source(feasibilityHarness) }
             }
         }
         create("visualServer") {
@@ -69,7 +69,7 @@ minecraft {
             workingDirectory(project.file("run-visual-server"))
             arg("--nogui")
             mods {
-                create("better_world_management_visual_harness") { source(visualHarness) }
+                create("lineage_visual_harness") { source(visualHarness) }
             }
         }
         create("visualClient") {
@@ -81,7 +81,7 @@ minecraft {
                 args("--quickPlayMultiplayer", "127.0.0.1:25565", "--width", "1280", "--height", "720")
             }
             mods {
-                create("better_world_management_visual_harness") { source(visualHarness) }
+                create("lineage_visual_harness") { source(visualHarness) }
             }
         }
     }
@@ -122,12 +122,12 @@ dependencies {
     compileOnly(deobf("curse.maven:serene-seasons-291874:6398227"))
     compileOnly(deobf("curse.maven:cold-sweat-506194:9391559"))
     compileOnly(deobf("curse.maven:blood-magic-224791:${property("bloodmagic_file_id")}"))
-    compileOnly(deobf("worldcondenser.lab:better-dimension-fonts:1.0.0"))
+    compileOnly(deobf("worldcondenser.lab:timed-dimensional-expeditions:1.0.0"))
     compileOnly(deobf("worldcondenser.lab:lodestone:1.20.1-1.6.4.1"))
-    compileOnly(deobf("worldcondenser.lab:better-ore-geology:0.3.0"))
-    compileOnly(deobf("worldcondenser.lab:better-bumblezone-crops:0.1.0"))
+    compileOnly(deobf("worldcondenser.lab:ore-deposits-and-surface-samples:0.3.0"))
+    compileOnly(deobf("worldcondenser.lab:the-bumblezone-seed-nurseries:0.1.0"))
     compileOnly(deobf("worldcondenser.lab:better-celestial-events:0.1.0"))
-    compileOnly(deobf("worldcondenser.lab:better-spirit-commerce:1.0.1"))
+    compileOnly(deobf("worldcondenser.lab:malum-spirit-shard-trading:1.0.1"))
     implementation(deobf("com.simibubi.create:create-${property("minecraft_version")}:${property("create_version")}:slim"))
     implementation(deobf("net.createmod.ponder:Ponder-Forge-${property("minecraft_version")}:${property("ponder_version")}"))
     compileOnly(deobf("dev.engine-room.flywheel:flywheel-forge-api-${property("minecraft_version")}:${property("flywheel_version")}"))
@@ -146,12 +146,12 @@ dependencies {
 
 tasks.named<Jar>("jar") {
     // Retain the old search sources for historical tests, not in the runtime artifact.
-    val own = "com/bettercontent/betterworldmanagement"
+    val own = "com/goodcontent/lineage"
     exclude("$own/InitialSpawn*.class", "$own/SingleplayerInitialSpawn*.class",
         "$own/mixin/InitialSpawnLoginGateMixin.class", "$own/mixin/CreateWorldScreenInvoker.class",
         "$own/mixin/CreateWorldScreenMixin.class", "$own/mixin/MinecraftInitialSpawnMixin.class",
         "$own/mixin/MinecraftTickInvoker.class")
-    manifest.attributes("MixinConfigs" to "better_world_management.mixins.json,better_world_management.recipes.mixins.json")
+    manifest.attributes("MixinConfigs" to "lineage.mixins.json,lineage.recipes.mixins.json")
     finalizedBy("reobfJar")
 }
 
@@ -165,7 +165,7 @@ extensions.getByName("reobf").withGroovyBuilder { "create"("feasibilityHarnessJa
 val stageFeasibilityJar by tasks.registering {
     dependsOn(tasks.named("reobfFeasibilityHarnessJar"))
     val producer = layout.buildDirectory.file("reobfFeasibilityHarnessJar/output.jar")
-    val artifact = layout.buildDirectory.file("libs/better-world-management-$version-native-fixtures.jar")
+    val artifact = layout.buildDirectory.file("libs/lineage-world-succession-and-inheritance-$version-native-fixtures.jar")
     inputs.file(producer)
     outputs.file(artifact)
     doLast { producer.get().asFile.copyTo(artifact.get().asFile, overwrite = true) }

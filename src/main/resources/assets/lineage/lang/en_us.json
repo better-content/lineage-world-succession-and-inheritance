@@ -1,0 +1,12 @@
+{
+  "block.lineage.world_condenser_interface": "World Condenser Interface",
+  "screen.lineage.world_condenser": "World Condenser",
+  "screen.lineage.substitutions": "Material Substitutions",
+  "screen.lineage.substitutions.empty": "Load a deployed schematic to evaluate its ordinary building blocks.",
+  "screen.lineage.fallback": "Fallback",
+  "screen.lineage.clear": "Clear",
+  "screen.lineage.clear_all": "All",
+  "screen.lineage.ghost_hint": "Carry a replacement block and click to assign it; click empty-handed to clear.",
+  "message.lineage.condenser_operator_required": "Only a server operator can commit a World Condenser reset.",
+  "message.lineage.condenser_dedicated_only": "Prestige is currently available only on a supervised dedicated server."
+}

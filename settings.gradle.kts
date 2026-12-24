@@ -5,4 +5,4 @@ pluginManagement {
         mavenCentral()
     }
 }
-rootProject.name = "better-world-management"
+rootProject.name = "lineage-world-succession-and-inheritance"
