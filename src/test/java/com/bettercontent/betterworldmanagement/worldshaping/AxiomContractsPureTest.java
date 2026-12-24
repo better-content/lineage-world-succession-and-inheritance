@@ -145,7 +145,7 @@ public final class AxiomContractsPureTest {
                 rejects(() -> configured(node.id(),Map.of("operator_override","true")),"unknown field in build " + node.id());
             }
             check(AxiomConfiguration.defaults("font_atlas").equals(Map.of("currency","renewal")),"native font currency default");
-            check(AxiomConfiguration.defaults("deep_compact").equals(Map.of("deposit","ironstone","band","shallow")),"deposit defaults");
+            check(AxiomConfiguration.defaults("deep_compact").equals(Map.of("deposit","copper_bloom","band","shallow")),"deposit defaults");
             rejects(() -> AxiomConfiguration.validate("not_a_node",Map.of()),"unknown configuration node");
             rejects(() -> new AxiomContracts.Build("draft",LINEAGE,0,0,"",WORLD,Set.of("iron_law"),Map.of("chosen_omen",Map.of()),Map.of(),Map.of()),"configuration for unselected node");
             Map<String,String> six = Map.of("a","1","b","2","c","3","d","4","e","5","f","6");
@@ -154,7 +154,8 @@ public final class AxiomContractsPureTest {
         test("native configuration enums exact", () -> {
             choices("shaped_horizon","preset",new String[]{"ordinary","large_biomes"});
             choices("turning_year","season",new String[]{"early_spring","early_summer","early_autumn","early_winter"});
-            choices("deep_compact","deposit",new String[]{"ironstone","copper_bloom","tin_quartz","brassroot"});
+            choices("deep_compact","deposit",new String[]{"copper_bloom","tin_quartz","brassroot"});
+            rejects(() -> configured("deep_compact",Map.of("deposit","ironstone")),"retired ironstone deposit");
             choices("deep_compact","band",new String[]{"shallow","deep"});
             choices("chosen_omen","event",new String[]{"thin_veil","spirit_fair","wandering_lights","open_ways"});
             choices("cartographers_memory","kind",new String[]{"monument","mansion","mineshaft","fortress"});
